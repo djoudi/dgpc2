@@ -1,0 +1,2 @@
+@extends('layouts.app')
+@section('content')<h1>{{ $article->designation }}</h1><p>Catégorie : {{ $article->category->name }}</p><dl>@foreach(['reference','description','unit','unit_price','alert_threshold','location'] as $field)<dt>{{ $field }}</dt><dd>{{ $article->$field }}</dd>@endforeach<dt>Statut</dt><dd>{{ $article->is_active?'Actif':'Inactif' }}</dd></dl><a href="{{ route('articles.index') }}">Retour</a> @endsection
